@@ -4,12 +4,14 @@ const levelStyles: Record<Level, string> = {
   beginner: "bg-emerald-100 text-emerald-900",
   intermediate: "bg-amber-100 text-amber-900",
   advanced: "bg-rose-100 text-rose-900",
+  expert: "bg-violet-100 text-violet-900",
 };
 
 const levelLabels: Record<Level, string> = {
   beginner: "Beginner",
   intermediate: "Intermediate",
   advanced: "Advanced",
+  expert: "Expert",
 };
 
 /**

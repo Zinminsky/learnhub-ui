@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mockCourses, mockQuizzes } from "@/data/mock-courses";
-import { CourseListSchema, CourseSchema, QuizSchema, isLevel } from "./schemas";
+import { CourseListSchema, CourseSchema, QuizSchema, UserSchema, isLevel } from "./schemas";
 
 describe("schemas", () => {
   it("accepts all mock courses and quizzes", () => {
@@ -13,6 +13,11 @@ describe("schemas", () => {
   it("rejects a course with an invalid slug", () => {
     const bad = { ...mockCourses[0], slug: "Not A Slug" };
     expect(CourseSchema.safeParse(bad).success).toBe(false);
+  });
+
+    it("rejects an invalid email", () => {
+    const bad = { ...mockCourses[0], email: "Not Email" };
+    expect(UserSchema.safeParse(bad).success).toBe(false);
   });
 
   it("rejects a question with an unknown type", () => {

@@ -8,7 +8,7 @@ import { z } from "zod";
  * validation and compile-time types can never drift apart.
  */
 
-export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
+export const LEVELS = ["beginner", "intermediate", "advanced", "expert"] as const;
 export const LevelSchema = z.enum(LEVELS);
 
 /** Lesson 1 (type guards): narrows a plain string to `Level`. */
@@ -43,9 +43,18 @@ export const TrueFalseQuestionSchema = z.object({
   answer: z.boolean(),
 });
 
+export const MultipleChoiceQuestionSchema = z.object({
+  type: z.literal("multiple-choice"),
+  id: z.string(),
+  prompt: z.string(),
+  options: z.array(z.string()).min(2),
+  correctIndexes: z.array(z.number().int().nonnegative()).min(1),
+});
+
 export const QuestionSchema = z.discriminatedUnion("type", [
   SingleChoiceQuestionSchema,
   TrueFalseQuestionSchema,
+  MultipleChoiceQuestionSchema,
 ]);
 
 export const QuizSchema = z.object({
@@ -63,6 +72,7 @@ export const CourseSchema = z.object({
   topic: z.string(),
   instructor: z.string(),
   lessons: z.array(LessonSchema).min(1),
+  thumbnailUrl: z.url().optional(),
 });
 
 export const CourseListSchema = z.array(CourseSchema);

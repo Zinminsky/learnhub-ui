@@ -39,4 +39,15 @@ describe("CourseCatalog", () => {
     await user.type(screen.getByLabelText("Search courses"), "zzz");
     expect(screen.getByText(/No courses match/)).toBeInTheDocument();
   });
+
+    it("filters by topic", async () => {
+    const user = userEvent.setup();
+    render(<CourseCatalog courses={mockCourses} />);
+
+    await user.selectOptions(screen.getByLabelText("Topic"), "React");
+
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: /React Rendering Deep Dive/ })).toBeInTheDocument();
+    expect(screen.getByText("1 course found")).toBeInTheDocument();
+  });
 });

@@ -8,18 +8,24 @@ describe("filterCourses", () => {
   });
 
   it("filters by level", () => {
-    const result = filterCourses(mockCourses, { query: "", level: "advanced" });
+    const result = filterCourses(mockCourses, { query: "", level: "advanced", topic: "all" });
     expect(result.length).toBeGreaterThan(0);
     expect(result.every((c) => c.level === "advanced")).toBe(true);
   });
 
+  it("filters by topic", () => {
+    const result = filterCourses(mockCourses, { query: "", level: "all", topic: "TypeScript" });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every((c) => c.topic === "TypeScript")).toBe(true);
+  });
+
   it("searches title, summary and topic, ignoring case and spaces", () => {
-    const result = filterCourses(mockCourses, { query: "  TYPESCRIPT ", level: "all" });
+    const result = filterCourses(mockCourses, { query: "  TYPESCRIPT ", level: "all", topic: "all" });
     expect(result.map((c) => c.slug)).toContain("typescript-for-react");
   });
 
   it("combines query and level", () => {
-    const result = filterCourses(mockCourses, { query: "typescript", level: "beginner" });
+    const result = filterCourses(mockCourses, { query: "typescript", level: "beginner", topic: "all" });
     expect(result).toEqual([]);
   });
 });

@@ -15,10 +15,12 @@ export function CourseCatalog({ courses }: { courses: Course[] }) {
   const [filters, setFilters] = useState<CourseFilters>(defaultFilters);
   const searchId = useId();
   const levelId = useId();
+  const topicId = useId(); 
 
   // Lesson 7: filtering 5 items is cheap, so useMemo is optional here.
   // Try removing it and profiling — a good interview talking point.
   const visible = useMemo(() => filterCourses(courses, filters), [courses, filters]);
+  const topics = useMemo(() => [...new Set(courses.map((c) => c.topic))].sort(), [courses]);
 
   return (
     <section aria-labelledby="catalog-heading">
@@ -67,6 +69,27 @@ export function CourseCatalog({ courses }: { courses: Course[] }) {
             ))}
           </select>
         </div>
+
+        {/* NEW: topic dropdown */}
+        <div>
+          <label htmlFor={topicId} className="mb-1 block text-sm font-medium text-slate-700">
+            Topic
+          </label>
+          <select
+            id={topicId}
+            value={filters.topic}
+            onChange={(e) => setFilters((f) => ({ ...f, topic: e.target.value }))}
+            className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-teal-700"
+          >
+            <option value="all">All topics</option>
+            {topics.map((topic) => (
+              <option key={topic} value={topic}>
+                {topic}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <Button variant="secondary" onClick={() => setFilters(defaultFilters)}>
           Reset
         </Button>

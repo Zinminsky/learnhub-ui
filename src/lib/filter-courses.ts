@@ -3,9 +3,10 @@ import type { Course, Level } from "./schemas";
 export type CourseFilters = {
   query: string;
   level: Level | "all";
+  topic: string;
 };
 
-export const defaultFilters: CourseFilters = { query: "", level: "all" };
+export const defaultFilters: CourseFilters = { query: "", level: "all", topic: "all" };
 
 /**
  * Pure function: easy to unit-test and reusable on server or client.
